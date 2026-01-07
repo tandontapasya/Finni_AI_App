@@ -1,0 +1,73 @@
+llm:
+  model: "gpt-4o-mini"
+  temperature: 0.2
+  max_tokens: 512
+  use_langgraph: true
+  # api_key comes from .env, do NOT put it here
+
+rag:
+  vector_db_path: "src/data/faiss_index"
+  embed_model: "sentence-transformers/all-MiniLM-L6-v2"
+  chunk_size: 300
+  chunk_overlap: 80
+  top_k: 4
+  min_relevance_score: 0.1
+
+app:
+  name: "Finnie AI Finance Assistant"
+  mode: "development"
+  log_level: "INFO"
+
+agents:
+  financial_qa:
+    enabled: true
+    use_rag: true
+    fallback_to_general: true
+
+  portfolio_analysis:
+    enabled: true
+
+  market_analysis:
+    enabled: true
+
+  goal_planning:
+    enabled: true
+
+  tax_education:
+    enabled: true
+
+  news_summarization:
+    enabled: true
+
+ui:
+  theme: "light"
+  show_disclaimer: true
+
+pdfs:
+  input_dirs:
+    - "src/data"
+    - "data"
+  # simple keyword->section mapping used to classify PDFs when ingesting
+  section_keywords:
+    finance:
+      - "finance"
+      - "investment"
+      - "etf"
+      - "brokerage"
+    tax:
+      - "tax"
+      - "taxes"
+    portfolio:
+      - "portfolio"
+      - "holdings"
+    news:
+      - "news"
+      - "press"
+    misc:
+      - ""
+
+alpha_vantage:
+  api_key: "6NZ578TP0D7PZA1O"
+  cache_ttl_seconds: 1800
+  retries: 3
+  backoff_base: 1.0

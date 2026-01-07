@@ -1,0 +1,14 @@
+[
+  {
+    "text": "An ETF (exchange-traded fund) is an investment fund traded on exchanges, much like stocks. ETFs hold assets such as stocks, commodities, or bonds and provide diversification.",
+    "meta": {"source": "etf_basics.txt"}
+  },
+  {
+    "text": "Diversification reduces unsystematic risk by spreading investments across asset classes and sectors. It does not eliminate market risk.",
+    "meta": {"source": "diversification.txt"}
+  },
+  {
+    "text": "Mutual funds are pooled funds managed by professional managers; they often charge management fees.",
+    "meta": {"source": "mutual_funds.txt"}
+  }
+]

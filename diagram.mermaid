@@ -1,0 +1,35 @@
+flowchart TD
+    UI[Streamlit Web UI] --> ORCH[Orchestrator]
+
+    ORCH --> ROUTER[LLM Router]
+    ROUTER -->|financial| FQA[Financial Q&A Agent]
+    ROUTER -->|market| MARKET[Market Analysis Agent]
+    ROUTER -->|news| NEWS[News Agent]
+    ROUTER -->|portfolio| PORT[Portfolio Agent]
+    ROUTER -->|goals| GOAL[Goal Planning Agent]
+    ROUTER -->|tax| TAX[Tax Education Agent]
+    ROUTER -->|fallback| FALLBACK[Fallback Agent]
+
+    %% Memory & Profile
+    ORCH --> MEM[Conversation Memory]
+    ORCH --> PROFILE[User Profile]
+
+    %% RAG
+    FQA --> FIN_RAG[Financial RAG Retriever]
+    TAX --> TAX_RAG[Tax RAG Retriever]
+
+    FIN_RAG --> FIN_FAISS[(Finance FAISS Index)]
+    TAX_RAG --> TAX_FAISS[(Tax FAISS Index)]
+
+    %% LLM
+    FQA --> LLM[LLM Client]
+    MARKET --> LLM
+    NEWS --> LLM
+    PORT --> LLM
+    GOAL --> LLM
+    TAX --> LLM
+    FALLBACK --> LLM
+
+    %% Compliance
+    LLM --> COMPLIANCE[Compliance Layer]
+    COMPLIANCE --> UI

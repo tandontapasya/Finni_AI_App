@@ -1,0 +1,14 @@
+requests
+streamlit
+openai
+faiss-cpu
+pydantic
+sentence-transformers
+orjson
+langchain
+dotenv
+yfinance==0.2.26
+multitasking==0.0.11
+langgraph
+langchain-openai
+pypdf
